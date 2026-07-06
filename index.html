@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DuitKu - Catatan Keuangan Harian</title>
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Style CSS -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="dark-theme">
+    <div class="app-container">
+        <!-- HEADER SECTION -->
+        <header class="app-header">
+            <div class="header-logo">
+                <div class="logo-icon">
+                    <i data-lucide="wallet-cards"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>Duit<span>Ku</span></h1>
+                    <p>Catatan Keuangan 24 Jam</p>
+                </div>
+            </div>
+            
+            <div class="header-controls">
+                <div class="date-selector">
+                    <i data-lucide="calendar"></i>
+                    <input type="date" id="current-date-picker">
+                </div>
+                <button id="theme-toggle" class="btn-icon" title="Ubah Tema">
+                    <i data-lucide="sun" class="sun-icon"></i>
+                    <i data-lucide="moon" class="moon-icon"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- DASHBOARD SUMMARY CARDS -->
+        <section class="dashboard-grid">
+            <div class="summary-card balance-card">
+                <div class="card-glass-overlay"></div>
+                <div class="card-content">
+                    <div class="card-info">
+                        <p class="card-label">Sisa Saldo Hari Ini</p>
+                        <h2 class="card-value" id="total-balance">Rp 0</h2>
+                    </div>
+                    <div class="card-icon balance-icon">
+                        <i data-lucide="scale"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="summary-card income-card">
+                <div class="card-glass-overlay"></div>
+                <div class="card-content">
+                    <div class="card-info">
+                        <p class="card-label">Total Pemasukan</p>
+                        <h2 class="card-value" id="total-income">Rp 0</h2>
+                    </div>
+                    <div class="card-icon income-icon">
+                        <i data-lucide="trending-up"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="summary-card expense-card">
+                <div class="card-glass-overlay"></div>
+                <div class="card-content">
+                    <div class="card-info">
+                        <p class="card-label">Total Pengeluaran</p>
+                        <h2 class="card-value" id="total-expense">Rp 0</h2>
+                    </div>
+                    <div class="card-icon expense-icon">
+                        <i data-lucide="trending-down"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DAILY BUDGET TRACKER -->
+        <section class="budget-tracker-card">
+            <div class="budget-header">
+                <div class="budget-title">
+                    <i data-lucide="shield-alert"></i>
+                    <span>Batas Pengeluaran Harian</span>
+                </div>
+                <div class="budget-limits">
+                    <span id="budget-spent">Rp 0</span> / 
+                    <button id="btn-edit-budget" class="budget-limit-btn">
+                        <span id="budget-limit-display">Rp 150.000</span>
+                        <i data-lucide="edit-3"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="budget-progress-bar"></div>
+            </div>
+            <div class="budget-footer">
+                <span id="budget-percentage">Persentase terpakai: 0%</span>
+                <span id="budget-warning-text" class="warning-text"></span>
+            </div>
+        </section>
+
+        <!-- MAIN CONTENT AREA -->
+        <div class="main-layout">
+            <!-- LEFT COLUMN: INPUT FORM & CHART -->
+            <div class="layout-column left-column">
+                <!-- ADD TRANSACTION FORM -->
+                <div class="content-card">
+                    <div class="card-header">
+                        <i data-lucide="plus-circle" class="header-icon primary"></i>
+                        <h2>Tambah Transaksi</h2>
+                    </div>
+                    
+                    <form id="transaction-form">
+                        <div class="form-row type-selector">
+                            <input type="radio" id="type-expense" name="type" value="expense" checked>
+                            <label for="type-expense" class="selector-btn label-expense">
+                                <i data-lucide="arrow-down-right"></i> Pengeluaran
+                            </label>
+                            
+                            <input type="radio" id="type-income" name="type" value="income">
+                            <label for="type-income" class="selector-btn label-income">
+                                <i data-lucide="arrow-up-right"></i> Pemasukan
+                            </label>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="trans-title">Deskripsi Transaksi</label>
+                            <div class="input-wrapper">
+                                <i data-lucide="file-text"></i>
+                                <input type="text" id="trans-title" placeholder="Misal: Nasi Goreng, Gaji, Kopi" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row-double">
+                            <div class="form-group">
+                                <label for="trans-amount">Jumlah (Rp)</label>
+                                <div class="input-wrapper">
+                                    <i data-lucide="banknote"></i>
+                                    <input type="number" id="trans-amount" min="1" placeholder="Nominal" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="trans-time">Waktu</label>
+                                <div class="input-wrapper">
+                                    <i data-lucide="clock"></i>
+                                    <input type="time" id="trans-time" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- QUICK NOMINALS -->
+                        <div class="quick-amounts-group">
+                            <p class="quick-title">Pintasan Nominal:</p>
+                            <div class="quick-buttons">
+                                <button type="button" class="btn-quick" data-amount="10000">+10k</button>
+                                <button type="button" class="btn-quick" data-amount="20000">+20k</button>
+                                <button type="button" class="btn-quick" data-amount="50000">+50k</button>
+                                <button type="button" class="btn-quick" data-amount="100000">+100k</button>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="trans-category">Kategori</label>
+                            <div class="input-wrapper">
+                                <i data-lucide="tag"></i>
+                                <select id="trans-category" required>
+                                    <option value="" disabled selected>Pilih Kategori</option>
+                                    <!-- Options will be populated dynamically based on type -->
+                                </select>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn-primary" id="btn-submit-transaction">
+                            <i data-lucide="check-circle-2"></i> Simpan Transaksi
+                        </button>
+                    </form>
+                </div>
+
+                <!-- CHART CARD -->
+                <div class="content-card chart-card">
+                    <div class="card-header">
+                        <i data-lucide="bar-chart-3" class="header-icon primary"></i>
+                        <h2>Grafik Aktivitas Hari Ini</h2>
+                    </div>
+                    <div class="chart-wrapper">
+                        <canvas id="hourly-chart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT COLUMN: TRANSACTION LIST -->
+            <div class="layout-column right-column">
+                <div class="content-card list-card">
+                    <div class="card-header list-header-flex">
+                        <div class="header-title-group">
+                            <i data-lucide="history" class="header-icon primary"></i>
+                            <h2>Daftar Transaksi</h2>
+                        </div>
+                        <div class="header-actions">
+                            <button id="btn-export-csv" class="btn-outline btn-sm" title="Unduh CSV">
+                                <i data-lucide="download"></i> Ekspor CSV
+                            </button>
+                            <button id="btn-reset-data" class="btn-danger-outline btn-sm" title="Hapus Semua Data Hari Ini">
+                                <i data-lucide="trash-2"></i> Reset
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- SEARCH & FILTER TOOLBAR -->
+                    <div class="filter-toolbar">
+                        <div class="search-box">
+                            <i data-lucide="search"></i>
+                            <input type="text" id="search-input" placeholder="Cari transaksi...">
+                        </div>
+                        
+                        <div class="filter-options">
+                            <div class="filter-chips">
+                                <button class="chip active" data-filter="all">Semua</button>
+                                <button class="chip" data-filter="expense">Pengeluaran</button>
+                                <button class="chip" data-filter="income">Pemasukan</button>
+                            </div>
+                            
+                            <select id="filter-category-select" class="category-select-filter">
+                                <option value="all">Semua Kategori</option>
+                                <!-- Categories dynamically loaded -->
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- TRANSACTION LIST DYNAMIC CONTAINER -->
+                    <div class="transaction-timeline" id="transaction-list-container">
+                        <!-- Items populated by JavaScript -->
+                        <div class="empty-state">
+                            <i data-lucide="clipboard-x" class="empty-icon"></i>
+                            <p>Belum ada transaksi hari ini.</p>
+                            <span class="empty-sub">Silakan tambahkan pemasukan atau pengeluaran di form sebelah kiri.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- DAILY BUDGET BUDGET EDIT MODAL -->
+    <div class="modal-overlay" id="budget-modal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3>Ubah Batas Pengeluaran</h3>
+                <button class="btn-close-modal" id="btn-close-budget-modal">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p>Tentukan batas maksimal pengeluaran Anda dalam 1 hari ini agar DuitKu dapat memantau dengan tepat.</p>
+                <div class="form-group">
+                    <label for="new-budget-input">Batas Harian (Rp)</label>
+                    <div class="input-wrapper">
+                        <i data-lucide="banknote"></i>
+                        <input type="number" id="new-budget-input" min="0" placeholder="150000">
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-outline" id="btn-cancel-budget-modal">Batal</button>
+                <button class="btn-primary" id="btn-save-budget">Simpan Perubahan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chart.js Library -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Script App JS -->
+    <script src="app.js"></script>
+</body>
+</html>
